@@ -9,7 +9,7 @@ describe("knitr engines", {
 		opts$engine <- "epoxy"
 
 		expect_equal(
-			knitr_engine_epoxy(opts),
+			as.character(knitr_engine_epoxy(opts)),
 			"**hello**\n"
 		)
 	})
@@ -19,7 +19,7 @@ describe("knitr engines", {
 		opts$engine <- "epoxy_html"
 
 		expect_equal(
-			knitr_engine_epoxy_html(opts),
+			as.character(knitr_engine_epoxy_html(opts)),
 			"```{=html}\n<strong>hello</strong>\n```\n"
 		)
 	})
@@ -29,7 +29,7 @@ describe("knitr engines", {
 		opts$engine <- "epoxy_latex"
 
 		expect_equal(
-			knitr_engine_epoxy_latex(opts),
+			as.character(knitr_engine_epoxy_latex(opts)),
 			"```{=latex}\n\\textbf{hello}\n```\n"
 		)
 	})
@@ -41,7 +41,7 @@ describe("knitr engines", {
 
 		it("accepts a data frame in the .data chunk option", {
 			expect_equal(
-				knitr_engine_epoxy(opts),
+				as.character(knitr_engine_epoxy(opts)),
 				"1 and 3\n2 and 4\n"
 			)
 		})
@@ -52,7 +52,7 @@ describe("knitr engines", {
 
 			lifecycle::expect_deprecated(
 				expect_equal(
-					knitr_engine_epoxy(opts),
+					as.character(knitr_engine_epoxy(opts)),
 					"1 and 3\n2 and 4\n"
 				)
 			)
@@ -62,7 +62,7 @@ describe("knitr engines", {
 			opts$data <- data.frame(x = 5:6, y = 7:8)
 			lifecycle::expect_deprecated(
 				expect_equal(
-					knitr_engine_epoxy(opts),
+					as.character(knitr_engine_epoxy(opts)),
 					"1 and 3\n2 and 4\n"
 				)
 			)
@@ -74,7 +74,7 @@ describe("knitr engines", {
 			opts$code <- "{x} and {a$y}"
 
 			expect_equal(
-				knitr_engine_epoxy(opts),
+				as.character(knitr_engine_epoxy(opts)),
 				"1 and 3\n2 and 4\n"
 			)
 		})
