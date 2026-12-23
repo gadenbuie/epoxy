@@ -95,8 +95,8 @@ Read more about [`knitr::knit()`]({knitted$doc_url}).
 ```
 ````
 
-Report prepared on 2026-08-31 from `inline-reporting.Rmd` with knitr
-version 1.51 😆. Read more about
+Report prepared on 2026-12-23 from `inline-reporting.Rmd` with knitr
+version 1.52 😆. Read more about
 [`knitr::knit()`](https://rdrr.io/pkg/knitr/man/knit.html).
 
 This is still essentially equivalent to R Markdown’s inline R chunks.
@@ -112,8 +112,8 @@ Read more about [`knitr::knit()`]({doc_url}).
 ```
 ````
 
-Report prepared on 2026-08-31 from `inline-reporting.Rmd` with knitr
-version 1.51 😆. Read more about
+Report prepared on 2026-12-23 from `inline-reporting.Rmd` with knitr
+version 1.52 😆. Read more about
 [`knitr::knit()`](https://rdrr.io/pkg/knitr/man/knit.html).
 
 Note that we can still have arbitrary R code in epoxy inline
