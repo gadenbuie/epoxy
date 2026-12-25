@@ -37,6 +37,19 @@ describe("ui_epoxy_html()", {
 		))
 	})
 
+	it("works with tag lists", {
+		ex <- ui_epoxy_html(
+			"test",
+			htmltools::tagList(
+				htmltools::tags$p("{{first}}"),
+				htmltools::tags$p("{{second}}")
+			),
+			first = "ONE",
+			second = "TWO"
+		)
+		expect_true(grepl("<p>.+ONE.+</p>\\s*<p>.+TWO.+</p>", format(ex)))
+	})
+
 	it("works with html in placeholders", {
 		ex <- ui_epoxy_html(
 			"test",
