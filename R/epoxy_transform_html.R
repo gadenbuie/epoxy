@@ -228,5 +228,12 @@ parse_placeholder <- function(x) {
 
 html_element_rgx <- function() {
 	rgx <- paste(names(htmltools::tags), collapse = "|")
-	sprintf("^(%s)[#%%.[:alnum:]_-]* ", rgx)
+	element <- sprintf("(%s)([#%%.][[:alnum:]_-]*)* ", rgx)
+	# A word that only starts like an element is a misspelled element if another
+	# word follows, e.g. `spn x`. Otherwise it is R code, e.g. `price * 2`.
+	misspelled <- sprintf(
+		"(%s)[#%%.[:alnum:]_-]*[[:alnum:]_] +(!!|[[:alpha:].])",
+		rgx
+	)
+	sprintf("^(%s|%s)", element, misspelled)
 }
