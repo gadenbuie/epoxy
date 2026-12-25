@@ -561,7 +561,8 @@ epoxyHTML_transformer <- function(
 #' @param ... Character strings of HTML or [htmltools::tags]. All elements
 #'   should be unnamed.
 #' @param .file A path to a template file. If provided, no other template lines
-#'   should be included in `...`.
+#'   should be included in `...`. The lines of the file are separated by line
+#'   breaks unless `.sep` is specified.
 #' @param .sep The separator used to concatenate elements in `...`.
 #' @param .container A character tag name, e.g. `"div"` or `"span"`, or a
 #'   function that returns an [htmltools::tag()].
@@ -593,6 +594,10 @@ ui_epoxy_mustache <- function(
 			return(NULL)
 		}
 		dots <- as.list(readLines(.file))
+		# keep the line breaks of the file unless a separator is requested
+		if (missing(.sep)) {
+			.sep <- "\n"
+		}
 	} else {
 		if (!is.null(.file)) {
 			rlang::abort("Cannot specify both `...` and `.file`.")
