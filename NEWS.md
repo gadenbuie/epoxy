@@ -1,5 +1,9 @@
 # epoxy (development version)
 
+* `epoxy_latex()` now escapes `%` and `$` in the output of the `.percent` and
+  `.dollar` inline formatters when the transformer is the default or given by
+  name, e.g. `.transformer = "inline"`.
+
 # epoxy 1.0.1
 
 * Fixed an issue with a test fixture caused by an upstream breaking change to
