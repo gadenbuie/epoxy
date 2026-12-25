@@ -365,3 +365,14 @@ test_that("epoxy() and epoxy_mustache() collect remote `tbl_sql` tables", {
 		"The car with 4 gears, weighing 3.19 tons, and with 62 horsepower gets 24.4 mpg."
 	)
 })
+
+test_that("epoxy_latex() escapes % and $ from inline formatters", {
+	expected <- "50\\% \\$5"
+	template <- "<<.pct 0.5>> <<.dollar 5>>"
+
+	expect_equal(as.character(epoxy_latex(template)), expected)
+	expect_equal(
+		as.character(epoxy_latex(template, .transformer = "inline")),
+		expected
+	)
+})
