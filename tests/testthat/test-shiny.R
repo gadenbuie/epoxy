@@ -99,3 +99,16 @@ describe("ui_epoxy_html()", {
 		)
 	})
 })
+
+test_that("ui_epoxy_mustache(.file) keeps the line breaks of the file", {
+	template <- tempfile(fileext = ".html")
+	on.exit(unlink(template))
+	writeLines(c("<p>Hello", "{{name}}</p>"), template)
+
+	ui <- ui_epoxy_mustache("test", .file = template)
+
+	expect_equal(
+		htmltools::tagGetAttribute(ui, "data-epoxy-template"),
+		"<p>Hello\n{{name}}</p>"
+	)
+})
