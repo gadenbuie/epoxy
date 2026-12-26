@@ -217,9 +217,15 @@ epoxy_use_template <- function(
 				glue("Unexpected engine '{engine}', defaulting to `epoxy()`."),
 				"i" = "Set an epoxy knitr engine in the chunk or file."
 			))
+			engine <- "epoxy"
 			epoxy
 		}
 	)
+
+	# mustache is not a glue engine, it has its own options and evaluation
+	if (identical(fn, epoxy_mustache)) {
+		return(knitr::asis_output(eval_whisker_engine(template, opts)))
+	}
 
 	call <- rlang::call2(
 		"eval_epoxy_engine",

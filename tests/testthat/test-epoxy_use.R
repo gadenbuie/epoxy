@@ -227,3 +227,30 @@ describe("epoxy_use_file()", {
 		)
 	})
 })
+
+test_that("epoxy_use_template() renders mustache templates", {
+	for (engine in c("mustache", "whisker")) {
+		expect_equal(
+			as.character(
+				epoxy_use_template(
+					"Hello {{name}}!",
+					list(name = "Ann"),
+					engine = engine
+				)
+			),
+			"Hello Ann!"
+		)
+	}
+})
+
+test_that("epoxy_use_template() falls back to epoxy() for unknown engines", {
+	expect_warning(
+		res <- epoxy_use_template(
+			"Hi {name}!",
+			list(name = "Ann"),
+			engine = "nope"
+		),
+		"Unexpected engine"
+	)
+	expect_equal(as.character(res), "Hi Ann!")
+})
