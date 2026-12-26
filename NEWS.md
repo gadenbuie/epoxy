@@ -1,5 +1,9 @@
 # epoxy (development version)
 
+* `epoxy_use_chunk()` and `epoxy_use_file()` now work with `mustache` and
+  `whisker` templates. They also fall back to `epoxy()` for an unknown engine,
+  as their warning says. Both cases stopped with an error.
+
 # epoxy 1.0.1
 
 * Fixed an issue with a test fixture caused by an upstream breaking change to

@@ -206,37 +206,41 @@ knitr_engine_epoxy_latex <- function(options) {
 knitr_engine_whisker <- function(options) {
 	out <- if (isTRUE(options$eval)) {
 		options <- deprecate_glue_data_chunk_option(options)
-		options <- prefer_dotted_data_option(options)
-
-		if (
-			!is.null(options[[".data"]]) &&
-				isTRUE(options[["data_asis"]]) &&
-				!inherits(options[[".data"]], "AsIs")
-		) {
-			options[[".data"]] <- I(options[[".data"]])
-		}
-
-		code <- epoxy_mustache(
-			!!!options[["code"]],
-			.data = options[[".data"]],
-			.sep = "\n",
-			.vectorized = options[[".vectorized"]] %||%
-				inherits(options[[".data"]], "data.frame"),
-			.partials = options[[".partials"]]
-		)
-
-		code <- glue_collapse(code, sep = "\n")
-		if (isTRUE(options$html_raw %||% FALSE)) {
-			# use pandoc's raw html block by default, but this isn't always available
-			# so it can be disabled with the html_raw chunk option.
-			code <- paste0("\n```{=html}\n", code, "\n```")
-		}
-		code
+		eval_whisker_engine(options[["code"]], options)
 	}
 
 	options$results <- "asis"
 	options$echo <- knitr_chunk_option_echo(options)
 	knitr::engine_output(options, options$code, out)
+}
+
+eval_whisker_engine <- function(code, options) {
+	options <- prefer_dotted_data_option(options)
+
+	if (
+		!is.null(options[[".data"]]) &&
+			isTRUE(options[["data_asis"]]) &&
+			!inherits(options[[".data"]], "AsIs")
+	) {
+		options[[".data"]] <- I(options[[".data"]])
+	}
+
+	out <- epoxy_mustache(
+		!!!code,
+		.data = options[[".data"]],
+		.sep = "\n",
+		.vectorized = options[[".vectorized"]] %||%
+			inherits(options[[".data"]], "data.frame"),
+		.partials = options[[".partials"]]
+	)
+
+	out <- glue_collapse(out, sep = "\n")
+	if (isTRUE(options$html_raw %||% FALSE)) {
+		# use pandoc's raw html block by default, but this isn't always available
+		# so it can be disabled with the html_raw chunk option.
+		out <- paste0("\n```{=html}\n", out, "\n```")
+	}
+	out
 }
 
 prep_whisker_data <- function(x) {
