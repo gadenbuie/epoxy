@@ -316,6 +316,24 @@ describe("parse_html_markup()", {
 		)
 	})
 
+	it("doesn't read the start of a variable name as an element", {
+		# `p` and `i` are HTML elements, `price` and `if` are not
+		expect_equal(
+			parse_html_markup("price * 2"),
+			list(item = "price * 2", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup('if (TRUE) "s"'),
+			list(item = 'if (TRUE) "s"', as_html = FALSE)
+		)
+	})
+
+	it("errors if an element is misspelled", {
+		expect_error(parse_html_markup("spn item"), "Unknown tag")
+		expect_error(parse_html_markup("buton#id.class !!item"), "Unknown tag")
+	})
+
 	it("identifies allowed html in as_html", {
 		expect_equal(
 			parse_html_markup("!!x"),
