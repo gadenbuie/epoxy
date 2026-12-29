@@ -375,4 +375,11 @@ test_that("epoxy_latex() escapes % and $ from inline formatters", {
 		as.character(epoxy_latex(template, .transformer = "inline")),
 		expected
 	)
+	expect_equal(
+		as.character(epoxy_latex(
+			template,
+			.transformer = epoxy_transform("inline")
+		)),
+		expected
+	)
 })
