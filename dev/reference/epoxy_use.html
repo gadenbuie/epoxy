@@ -204,7 +204,12 @@ as regular text rather than being displayed as code results.</p>
 <p>The YAML front matter is used in template files to set options for the
 template. You can use the <code>engine</code> option to choose the epoxy function to be
 applied to the template, e.g. <code>engine: epoxy_html</code> or <code>engine: epoxy_latex</code>.
-By default, <code>engine: epoxy</code> is assumed unless otherwise specified.</p>
+Use <code>engine: mustache</code> or <code>engine: whisker</code> for a
+<a href="https://mustache.github.io/" class="external-link">mustache</a> template, which is rendered by
+<code><a href="epoxy_mustache.html">epoxy_mustache()</a></code>. By default, <code>engine: epoxy</code> is assumed unless otherwise
+specified.</p>
+<p>For the <code>mustache</code> and <code>whisker</code> engines, the arguments in <code>...</code> are those of
+<code><a href="epoxy_mustache.html">epoxy_mustache()</a></code>, such as <code>.partials</code> or <code>.vectorized</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="template-options">Template Options<a class="anchor" aria-label="anchor" href="#template-options"></a></h2>

@@ -182,8 +182,15 @@ The same template could also be stored in a file, e.g.
 The YAML front matter is used in template files to set options for the
 template. You can use the `engine` option to choose the epoxy function
 to be applied to the template, e.g. `engine: epoxy_html` or
-`engine: epoxy_latex`. By default, `engine: epoxy` is assumed unless
-otherwise specified.
+`engine: epoxy_latex`. Use `engine: mustache` or `engine: whisker` for a
+[mustache](https://mustache.github.io/) template, which is rendered by
+[`epoxy_mustache()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_mustache.md).
+By default, `engine: epoxy` is assumed unless otherwise specified.
+
+For the `mustache` and `whisker` engines, the arguments in `...` are
+those of
+[`epoxy_mustache()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_mustache.md),
+such as `.partials` or `.vectorized`.
 
 ## Template Options
 
