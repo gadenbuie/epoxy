@@ -2,6 +2,45 @@
 
 ## epoxy (development version)
 
+- [`epoxy_latex()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy.md)
+  now escapes `%` and `$` in the output of the `.percent` and `.dollar`
+  inline formatters, e.g. `{.pct}` and `{.dollar}`, for every
+  transformer form, including
+  `.transformer = epoxy_transform("inline")`.
+  [`epoxy_transform()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_transform.md)
+  now keeps the current epoxy engine when `engine` is not given, rather
+  than resetting it to markdown.
+  ([\#136](https://github.com/gadenbuie/epoxy/issues/136))
+
+- [`epoxy_use_chunk()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_use.md)
+  and
+  [`epoxy_use_file()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_use.md)
+  now render templates with `mustache` or `whisker` as the engine. They
+  also fall back to
+  [`epoxy()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy.md)
+  for an unknown engine, as their warning says, instead of erroring.
+  ([\#137](https://github.com/gadenbuie/epoxy/issues/137))
+
+- [`epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy.md)
+  and
+  [`ui_epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/ui_epoxy_html.md)
+  no longer read an expression that starts with the letters of an HTML
+  element as markup, so `{{ price * 2 }}` is R code. Expressions that
+  start with a complete element name still need parentheses:
+  `{{ (data * 2) }}`.
+  ([\#138](https://github.com/gadenbuie/epoxy/issues/138))
+
+- [`ui_epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/ui_epoxy_html.md)
+  now renders
+  [`htmltools::tagList()`](https://rstudio.github.io/htmltools/reference/tagList.html)
+  objects in `...` instead of erroring or inserting deparsed R code.
+  ([\#139](https://github.com/gadenbuie/epoxy/issues/139))
+
+- `ui_epoxy_mustache(.file =)` now uses the contents of the template
+  file as-is instead of joining its lines with `""`, keeping the file’s
+  line breaks and line endings. `.sep` continues to apply to `...` only.
+  ([\#140](https://github.com/gadenbuie/epoxy/issues/140))
+
 ## epoxy 1.0.1
 
 CRAN release: 2026-08-31
