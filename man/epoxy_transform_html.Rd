@@ -64,6 +64,18 @@ no element is specified, the default as set by the \code{element} argument of
 allowed.
 }
 
+The element name is matched at the very start of the expression, so an
+expression that starts with a variable named after an HTML element, such as
+\code{a}, \code{p}, \code{i}, \code{data}, \code{time} or \code{var}, will be read as markup. Wrap those
+expressions in parentheses or braces to render them as values:
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{\{\{ (data * 2) \}\}
+\{\{ \{data * 2\} \}\}
+}\if{html}{\out{</div>}}
+
+Without the parentheses, \code{{{ data * 2 }}} fails with a parse error and
+\code{{{ a + b }}} quietly renders \verb{<a>2</a>}.
+
 If the expression is a vector, the same element container will be used for
 each item in the vector.
 

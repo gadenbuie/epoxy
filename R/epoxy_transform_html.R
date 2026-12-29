@@ -33,6 +33,19 @@
 #' 3. Classes are written using `.<class>` and as many classes as desired are
 #'    allowed.
 #'
+#' The element name is matched at the very start of the expression, so an
+#' expression that starts with a variable named after an HTML element, such as
+#' `a`, `p`, `i`, `data`, `time` or `var`, will be read as markup. Wrap those
+#' expressions in parentheses or braces to render them as values:
+#'
+#' ```
+#' {{ (data * 2) }}
+#' {{ {data * 2} }}
+#' ```
+#'
+#' Without the parentheses, `{{ data * 2 }}` fails with a parse error and
+#' `{{ a + b }}` quietly renders `<a>2</a>`.
+#'
 #' If the expression is a vector, the same element container will be used for
 #' each item in the vector.
 #'
@@ -231,6 +244,9 @@ html_element_rgx <- function() {
 	element <- sprintf("(%s)([#%%.][[:alnum:]_-]*)* ", rgx)
 	# A word that only starts like an element is a misspelled element if another
 	# word follows, e.g. `spn x`. Otherwise it is R code, e.g. `price * 2`.
+	# The trailing `(!!|[[:alpha:].])` is a heuristic: a typo followed by
+	# something that can't start an item, such as `spn (x)` or `spn 1`, is left
+	# as R code and fails when the glue expression is evaluated.
 	misspelled <- sprintf(
 		"(%s)[#%%.[:alnum:]_-]*[[:alnum:]_] +(!!|[[:alpha:].])",
 		rgx
