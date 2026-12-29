@@ -28,7 +28,8 @@ ui_epoxy_whisker(
 should be unnamed.}
 
 \item{.file}{A path to a template file. If provided, no other template lines
-should be included in \code{...}.}
+should be included in \code{...}. The contents of the file are used as-is,
+keeping its line breaks and line endings.}
 
 \item{.sep}{The separator used to concatenate elements in \code{...}.}
 
