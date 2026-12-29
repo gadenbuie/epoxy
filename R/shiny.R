@@ -561,8 +561,8 @@ epoxyHTML_transformer <- function(
 #' @param ... Character strings of HTML or [htmltools::tags]. All elements
 #'   should be unnamed.
 #' @param .file A path to a template file. If provided, no other template lines
-#'   should be included in `...`. The lines of the file are separated by line
-#'   breaks unless `.sep` is specified.
+#'   should be included in `...`. The contents of the file are used as-is,
+#'   keeping its line breaks and line endings.
 #' @param .sep The separator used to concatenate elements in `...`.
 #' @param .container A character tag name, e.g. `"div"` or `"span"`, or a
 #'   function that returns an [htmltools::tag()].
@@ -593,11 +593,7 @@ ui_epoxy_mustache <- function(
 		if (is.null(.file)) {
 			return(NULL)
 		}
-		dots <- as.list(readLines(.file))
-		# keep the line breaks of the file unless a separator is requested
-		if (missing(.sep)) {
-			.sep <- "\n"
-		}
+		dots <- list(read_template_file(.file))
 	} else {
 		if (!is.null(.file)) {
 			rlang::abort("Cannot specify both `...` and `.file`.")
@@ -635,6 +631,23 @@ ui_epoxy_mustache <- function(
 #'   package.
 #' @export
 ui_epoxy_whisker <- ui_epoxy_mustache
+
+read_template_file <- function(path) {
+	if (!file.exists(path)) {
+		rlang::abort(paste0("Template file '", path, "' does not exist."))
+	}
+
+	size <- file.info(path)$size
+	if (is.na(size) || size == 0) {
+		return("")
+	}
+
+	# read the bytes as-is so the file's own line breaks and line endings are
+	# kept when the template is stored in the `data-epoxy-template` attribute
+	con <- file(path, "rb")
+	on.exit(close(con), add = TRUE)
+	readChar(con, nchars = size, useBytes = TRUE)
+}
 
 epoxy_mustache_dependencies <- function() {
 	htmltools::tagList(

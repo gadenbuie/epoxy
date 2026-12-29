@@ -107,24 +107,38 @@ test_that("ui_epoxy_mustache(.file) keeps the line breaks of the file", {
 
 	ui <- ui_epoxy_mustache("test", .file = template)
 
+	# the file contents are used as-is, including the trailing line break
 	expect_equal(
 		htmltools::tagGetAttribute(ui, "data-epoxy-template"),
-		"<p>Hello\n{{name}}</p>"
+		"<p>Hello\n{{name}}</p>\n"
 	)
+})
+
+test_that("ui_epoxy_mustache(.file) keeps the file's line endings", {
+	template <- tempfile(fileext = ".html")
+	on.exit(unlink(template))
+	writeBin(charToRaw("<p>Hello\r\n{{name}}</p>\r\n"), template)
+
+	ui <- ui_epoxy_mustache("test", .file = template)
 
 	expect_equal(
-		htmltools::tagGetAttribute(
-			ui_epoxy_mustache("test", .file = template, .sep = ""),
-			"data-epoxy-template"
-		),
-		"<p>Hello{{name}}</p>"
+		htmltools::tagGetAttribute(ui, "data-epoxy-template"),
+		"<p>Hello\r\n{{name}}</p>\r\n"
 	)
+})
+
+test_that("ui_epoxy_mustache(.sep) applies to `...` templates", {
+	ui <- ui_epoxy_mustache("test", "<p>Hello", "{{name}}</p>", .sep = " ")
 
 	expect_equal(
-		htmltools::tagGetAttribute(
-			ui_epoxy_mustache("test", .file = template, .sep = " "),
-			"data-epoxy-template"
-		),
+		htmltools::tagGetAttribute(ui, "data-epoxy-template"),
 		"<p>Hello {{name}}</p>"
+	)
+})
+
+test_that("ui_epoxy_mustache(.file) errors when the file doesn't exist", {
+	expect_error(
+		ui_epoxy_mustache("test", .file = tempfile()),
+		"does not exist"
 	)
 })
