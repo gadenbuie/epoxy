@@ -86,8 +86,9 @@ epoxy_transform <- function(
 	dots <- purrr::modify_if(dots, rlang::is_symbol, rlang::eval_bare, parent_env)
 	dots <- purrr::modify_if(dots, is.character, find_epoxy_transformer)
 
+	# without an explicit `engine`, keep the one of the calling epoxy function
 	with_options(
-		list(epoxy.engine = engine),
+		list(epoxy.engine = engine %||% getOption("epoxy.engine")),
 		purrr::reduce(
 			dots,
 			function(x, y) {
