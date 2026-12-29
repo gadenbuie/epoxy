@@ -50,6 +50,25 @@ describe("ui_epoxy_html()", {
 		expect_true(grepl("<p>.+ONE.+</p>\\s*<p>.+TWO.+</p>", format(ex)))
 	})
 
+	it("works with a single-element tag list", {
+		ex <- ui_epoxy_html(
+			"test",
+			htmltools::tagList(htmltools::tags$p("{{first}}")),
+			first = "ONE"
+		)
+		expect_false(grepl("list(", format(ex), fixed = TRUE))
+		expect_true(grepl("<p>.*ONE.*</p>", format(ex)))
+	})
+
+	it("works with tag lists in named placeholders", {
+		ex <- ui_epoxy_html(
+			"test",
+			"{{items}}",
+			items = htmltools::tagList(htmltools::tags$p("hi"))
+		)
+		expect_true(grepl("<p>hi</p>", format(ex), fixed = TRUE))
+	})
+
 	it("works with html in placeholders", {
 		ex <- ui_epoxy_html(
 			"test",
