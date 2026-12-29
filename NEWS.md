@@ -26,9 +26,12 @@
   template chunk or file marked `eval = FALSE` is still rendered when reused.
   (#141)
 
-* `epoxy_default_transformer()` now has an explicit `latex` arm, so the LaTeX
-  default transformer pins the LaTeX engine instead of falling back to the
-  markdown arm. (#142)
+* `epoxy_transform()` now keeps the engine a transformer was built with for the
+  life of the transformer, so `epoxy_transform("inline", engine = "latex")`
+  formats `.strong`, `.emph` and `.code` as LaTeX even when applied outside a
+  LaTeX context, and the HTML `@` inline prefix works the same way. As part of
+  this, `epoxy_default_transformer()` has an explicit `latex` arm instead of
+  falling back to the markdown arm. (#142)
 
 * `ui_epoxy_html()` now renders `htmltools::tagList()` objects in `...` instead
   of erroring or inserting deparsed R code. (#139)
