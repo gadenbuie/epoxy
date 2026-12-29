@@ -48,7 +48,8 @@ ui_epoxy_whisker(
 - .file:
 
   A path to a template file. If provided, no other template lines should
-  be included in `...`.
+  be included in `...`. The contents of the file are used as-is, keeping
+  its line breaks and line endings.
 
 - .sep:
 
