@@ -178,6 +178,39 @@ describe("epoxy_use_file()", {
 		)
 	})
 
+	it("sets mustache engine via engine yaml option", {
+		template_mustache <- tempfile(fileext = ".mustache")
+		on.exit(unlink(template_mustache))
+
+		writeLines(
+			c("---", "engine: mustache", "---", "", "Hello {{name}}!"),
+			template_mustache
+		)
+
+		expect_equal(
+			epoxy_use_file(.data = list(name = "Ann"), file = template_mustache),
+			knitr::asis_output("Hello Ann!")
+		)
+	})
+
+	it("renders a mustache file template once per row of a data frame", {
+		template_mustache <- tempfile(fileext = ".mustache")
+		on.exit(unlink(template_mustache))
+
+		writeLines(
+			c("---", "engine: mustache", "---", "", "- {{name}}"),
+			template_mustache
+		)
+
+		expect_equal(
+			epoxy_use_file(
+				.data = data.frame(name = c("Ann", "Bob")),
+				file = template_mustache
+			),
+			knitr::asis_output("- Ann\n- Bob")
+		)
+	})
+
 	it("works without a yaml header", {
 		template_no_header <- test_path("rmds", "use-file_example-no-yaml.md")
 
