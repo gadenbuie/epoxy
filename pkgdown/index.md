@@ -31,7 +31,7 @@ syntax described in `?epoxy_transform_inline`.
 
 ### [In R scripts](articles/epoxy-script.html)
 
-The same functions that power epoxy chunks are availble in three
+The same functions that power epoxy chunks are available in three
 flavors:
 
 - `epoxy()` for markdown and general purpose outputs
