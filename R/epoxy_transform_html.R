@@ -256,7 +256,9 @@ parse_placeholder <- function(x) {
 # id or class (`#id`, `%id`) or by a hyphenated class name (`.name-letter`) never
 # passes the name test, so it stays markup.
 starts_with_operator <- function(x) {
-	parts <- regmatches(x, regexec("^([^ ]+) +(.+)$", trimws(x), perl = TRUE))[[1]]
+	parts <- regmatches(x, regexec("^([^ ]+) +(.+)$", trimws(x), perl = TRUE))[[
+		1
+	]]
 	if (length(parts) < 3) {
 		return(FALSE)
 	}
