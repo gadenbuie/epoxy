@@ -1,5 +1,27 @@
 # epoxy (development version)
 
+* `epoxy_latex()` now escapes `%` and `$` in the output of the `.percent` and
+  `.dollar` inline formatters, e.g. `{.pct}` and `{.dollar}`, for every
+  transformer form, including `.transformer = epoxy_transform("inline")`.
+  `epoxy_transform()` now keeps the current epoxy engine when `engine` is not
+  given, rather than resetting it to markdown. (#136)
+
+* `epoxy_use_chunk()` and `epoxy_use_file()` now render templates with
+  `mustache` or `whisker` as the engine. They also fall back to `epoxy()` for an
+  unknown engine, as their warning says, instead of erroring. (#137)
+
+* `epoxy_html()` and `ui_epoxy_html()` no longer read an expression that starts
+  with the letters of an HTML element as markup, so `{{ price * 2 }}` is R code.
+  Expressions that start with a complete element name still need parentheses:
+  `{{ (data * 2) }}`. (#138)
+
+* `ui_epoxy_html()` now renders `htmltools::tagList()` objects in `...` instead
+  of erroring or inserting deparsed R code. (#139)
+
+* `ui_epoxy_mustache(.file =)` now uses the contents of the template file as-is
+  instead of joining its lines with `""`, keeping the file's line breaks and
+  line endings. `.sep` continues to apply to `...` only. (#140)
+
 # epoxy 1.0.1
 
 * Fixed an issue with a test fixture caused by an upstream breaking change to
