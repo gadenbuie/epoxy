@@ -111,4 +111,20 @@ test_that("ui_epoxy_mustache(.file) keeps the line breaks of the file", {
 		htmltools::tagGetAttribute(ui, "data-epoxy-template"),
 		"<p>Hello\n{{name}}</p>"
 	)
+
+	expect_equal(
+		htmltools::tagGetAttribute(
+			ui_epoxy_mustache("test", .file = template, .sep = ""),
+			"data-epoxy-template"
+		),
+		"<p>Hello{{name}}</p>"
+	)
+
+	expect_equal(
+		htmltools::tagGetAttribute(
+			ui_epoxy_mustache("test", .file = template, .sep = " "),
+			"data-epoxy-template"
+		),
+		"<p>Hello {{name}}</p>"
+	)
 })
