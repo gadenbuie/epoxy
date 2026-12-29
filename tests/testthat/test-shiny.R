@@ -103,7 +103,8 @@ describe("ui_epoxy_html()", {
 test_that("ui_epoxy_mustache(.file) keeps the line breaks of the file", {
 	template <- tempfile(fileext = ".html")
 	on.exit(unlink(template))
-	writeLines(c("<p>Hello", "{{name}}</p>"), template)
+	# written as bytes so the line endings are the same on every platform
+	writeBin(charToRaw("<p>Hello\n{{name}}</p>\n"), template)
 
 	ui <- ui_epoxy_mustache("test", .file = template)
 
@@ -140,5 +141,18 @@ test_that("ui_epoxy_mustache(.file) errors when the file doesn't exist", {
 	expect_error(
 		ui_epoxy_mustache("test", .file = tempfile()),
 		"does not exist"
+	)
+})
+
+test_that("ui_epoxy_mustache(.file) accepts an empty file", {
+	template <- tempfile(fileext = ".html")
+	on.exit(unlink(template))
+	file.create(template)
+
+	ui <- ui_epoxy_mustache("test", .file = template)
+
+	expect_equal(
+		htmltools::tagGetAttribute(ui, "data-epoxy-template"),
+		""
 	)
 })
