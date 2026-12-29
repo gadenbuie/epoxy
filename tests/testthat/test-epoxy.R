@@ -383,3 +383,28 @@ test_that("epoxy_latex() escapes % and $ from inline formatters", {
 		expected
 	)
 })
+
+test_that("epoxy_default_transformer() pins the latex engine explicitly", {
+	# `engine_pick()` and the inner `epoxy_transform()` both read the ambient
+	# engine, so the explicit `engine = "latex"` in the latex fallback arm
+	# doesn't change behavior today. This pins the arm's shape: the latex
+	# fallback must pass `engine = "latex"` instead of riding on the markdown
+	# fallback (see #136, #142).
+	old_epoxy_transform <- epoxy_transform
+	calls <- list()
+
+	local_mocked_bindings(
+		epoxy_transform = function(...) {
+			args <- list(...)
+			calls[[length(calls) + 1L]] <<- args
+			do.call(old_epoxy_transform, args)
+		}
+	)
+
+	expected <- old_epoxy_transform("inline", engine = "latex")
+	transformer <- with_epoxy_engine("latex", epoxy_default_transformer())
+
+	expect_length(calls, 1)
+	expect_equal(calls[[1]]$engine, "latex")
+	expect_equal(transformer, expected)
+})

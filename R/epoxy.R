@@ -266,8 +266,12 @@ epoxy_default_transformer <- function() {
 		html = getOption("epoxy.transformer_default.html", NULL),
 		latex = getOption("epoxy.transformer_default.latex", NULL)
 	) %||%
+		# The fallback arms are engine-specific: the html and latex arms set their
+		# engines explicitly so the latex default doesn't ride on the markdown
+		# fallback (see #136, #142).
 		engine_pick(
 			md = epoxy_transform("inline"),
-			html = epoxy_transform("inline", "html")
+			html = epoxy_transform("inline", "html"),
+			latex = epoxy_transform("inline", engine = "latex")
 		)
 }
