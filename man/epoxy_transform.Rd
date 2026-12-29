@@ -32,7 +32,8 @@ In \code{epoxy_transform_collapse()}, the \code{...} are ignored.}
 \item{engine}{One of \code{"markdown"} (or \code{"md"}), \code{"html"}, or \code{"latex"}. The
 default is chosen based on the engine of the chunk where the transform
 function is called, or according to the option \code{epoxy.engine}. Caution:
-invalid options are silently ignored, falling back to \code{"markdown"}.}
+invalid options are silently ignored, falling back to \code{"markdown"}.
+The chosen engine is kept by the transformer for its lifetime.}
 
 \item{syntax}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Use \code{engine} instead.}
 
@@ -77,6 +78,11 @@ Automatic engine selection only works when the epoxy transform functions are
 used with epoxy knitr engines and during the knitr rendering process. When
 used outside of this context, you can choose the desired engine by setting
 the \code{engine} to one of \code{"markdown"}, \code{"html"} or \code{"latex"}.
+
+The engine chosen when a transformer is built with \code{epoxy_transform()} is
+kept by that transformer for its lifetime. Formatters that pick their engine
+when they are applied, such as \code{.strong}, \code{.emph} and \code{.code}, or the HTML
+\code{@} inline prefix, use the engine the transformer was built with too.
 }
 
 \section{Session-wide settings}{

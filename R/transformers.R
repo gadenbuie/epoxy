@@ -19,6 +19,11 @@
 #' used outside of this context, you can choose the desired engine by setting
 #' the `engine` to one of `"markdown"`, `"html"` or `"latex"`.
 #'
+#' The engine chosen when a transformer is built with `epoxy_transform()` is
+#' kept by that transformer for its lifetime. Formatters that pick their engine
+#' when they are applied, such as `.strong`, `.emph` and `.code`, or the HTML
+#' `@` inline prefix, use the engine the transformer was built with too.
+#'
 #' @section Session-wide settings:
 #'
 #' ```{r child="man/fragments/transformers-epoxy_transform_set.Rmd"}
@@ -45,6 +50,7 @@
 #'   default is chosen based on the engine of the chunk where the transform
 #'   function is called, or according to the option `epoxy.engine`. Caution:
 #'   invalid options are silently ignored, falling back to `"markdown"`.
+#'   The chosen engine is kept by the transformer for its lifetime.
 #' @param syntax `r lifecycle::badge("deprecated")` Use `engine` instead.
 #'
 #' @return
@@ -87,8 +93,10 @@ epoxy_transform <- function(
 	dots <- purrr::modify_if(dots, is.character, find_epoxy_transformer)
 
 	# without an explicit `engine`, keep the one of the calling epoxy function
-	with_options(
-		list(epoxy.engine = engine %||% getOption("epoxy.engine")),
+	engine <- engine %||% engine_current()
+
+	transformer <- with_options(
+		list(epoxy.engine = engine),
 		purrr::reduce(
 			dots,
 			function(x, y) {
@@ -100,6 +108,19 @@ epoxy_transform <- function(
 			.init = NULL
 		)
 	)
+
+	# without a known engine, or without any transformers, keep the transformer
+	# as is and let it follow the engine in effect when it is applied
+	if (is.null(transformer) || is.null(engine) || is.na(engine)) {
+		return(transformer)
+	}
+
+	# pin the engine for the life of the transformer. Some formatters, like
+	# `.strong` or the HTML `@` prefix, pick their engine when they are applied
+	# rather than when the transformer is built.
+	function(text, envir) {
+		with_options(list(epoxy.engine = engine), transformer(text, envir))
+	}
 }
 
 #' @describeIn epoxy_transform Get the default epoxy `.transformer` for all

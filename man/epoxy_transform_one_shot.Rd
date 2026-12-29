@@ -45,7 +45,8 @@ before and after variables in the template string.}
 \item{engine}{One of \code{"markdown"} (or \code{"md"}), \code{"html"}, or \code{"latex"}. The
 default is chosen based on the engine of the chunk where the transform
 function is called, or according to the option \code{epoxy.engine}. Caution:
-invalid options are silently ignored, falling back to \code{"markdown"}.}
+invalid options are silently ignored, falling back to \code{"markdown"}.
+The chosen engine is kept by the transformer for its lifetime.}
 
 \item{transformer}{The transformer to apply to the replacement string. This
 argument is used for chaining the transformer functions. By providing a

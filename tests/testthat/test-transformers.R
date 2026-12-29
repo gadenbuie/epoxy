@@ -144,6 +144,77 @@ test_that("epoxy_transform_*() functions choose engine by argument", {
 	)
 })
 
+test_that("epoxy_transform() keeps the chosen engine when transformers are applied", {
+	env <- rlang::new_environment(list(x = "hi", y = 0.5))
+
+	tx_latex <- epoxy_transform("inline", engine = "latex")
+	tx_html <- epoxy_transform("inline", engine = "html")
+	tx_html_chain <- epoxy_transform("inline", "html", engine = "html")
+
+	# the transformers keep their engine even when another engine is in effect
+	with_options(
+		list(epoxy.engine = "md"),
+		{
+			expect_equal(
+				glue::glue("{.strong x}", .transformer = tx_latex, .envir = env),
+				"\\textbf{hi}"
+			)
+
+			expect_equal(
+				glue::glue("{.emph x}", .transformer = tx_latex, .envir = env),
+				"\\emph{hi}"
+			)
+
+			expect_equal(
+				glue::glue("{.code x}", .transformer = tx_latex, .envir = env),
+				"\\texttt{hi}"
+			)
+
+			expect_equal(
+				glue::glue("{.percent y}", .transformer = tx_latex, .envir = env),
+				"50\\%"
+			)
+
+			expect_equal(
+				glue::glue("{.strong x}", .transformer = tx_html, .envir = env),
+				"<strong>hi</strong>"
+			)
+
+			expect_equal(
+				glue::glue("{@strong x}", .transformer = tx_html, .envir = env),
+				"<strong>hi</strong>"
+			)
+
+			# the html chain recognizes the `@` prefix, too
+			expect_equal(
+				glue::glue(
+					"{{@strong x}}",
+					.transformer = tx_html_chain,
+					.envir = env,
+					.open = "{{",
+					.close = "}}"
+				),
+				"<strong>hi</strong>"
+			)
+		}
+	)
+})
+
+test_that("epoxy_transform() keeps the dynamic engine when no engine is known", {
+	env <- rlang::new_environment(list(x = "hi"))
+
+	# no engine is known at build time: no `epoxy.engine` option and no chunk
+	tx <- with_options(list(epoxy.engine = NULL), epoxy_transform("inline"))
+
+	expect_equal(
+		with_epoxy_engine(
+			"latex",
+			glue::glue("{.strong x}", .transformer = tx, .envir = env)
+		),
+		"\\textbf{hi}"
+	)
+})
+
 test_that("epoxy_transform_apply()", {
 	number <- 1.234234234234
 
@@ -358,22 +429,24 @@ describe("epoxy_transform_get()", {
 		opts_latex <- epoxy_transform_set(epoxy_transform_code, engine = "latex")
 		on.exit(options(opts_latex), add = TRUE)
 
+		# transformers are wrapped to pin their engine, so compare behavior
+		apply_transformer <- function(transformer) {
+			transformer("'word'", rlang::new_environment())
+		}
+
 		expect_equal(
-			epoxy_transform_get("md"),
-			epoxy_transform_bold(),
-			ignore_function_env = TRUE
+			apply_transformer(epoxy_transform_get("md")),
+			apply_transformer(epoxy_transform_bold())
 		)
 
 		expect_equal(
-			epoxy_transform_get("html"),
-			epoxy_transform_italic(),
-			ignore_function_env = TRUE
+			apply_transformer(epoxy_transform_get("html")),
+			apply_transformer(with_epoxy_engine("html", epoxy_transform_italic()))
 		)
 
 		expect_equal(
-			epoxy_transform_get("latex"),
-			epoxy_transform_code(),
-			ignore_function_env = TRUE
+			apply_transformer(epoxy_transform_get("latex")),
+			apply_transformer(with_epoxy_engine("latex", epoxy_transform_code()))
 		)
 	})
 })

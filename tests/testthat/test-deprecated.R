@@ -114,7 +114,8 @@ describe("engine replaces syntax", {
 		lifecycle::expect_deprecated(
 			expect_equal(
 				epoxy_transform("bold", syntax = "md"),
-				epoxy_transform("bold", engine = "md")
+				epoxy_transform("bold", engine = "md"),
+				ignore_function_env = TRUE
 			)
 		)
 	})

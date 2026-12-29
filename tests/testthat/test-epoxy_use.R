@@ -60,17 +60,22 @@ describe("epoxy_use_chunk()", {
 			"```"
 		)
 
+		# transformers are wrapped to pin their engine, so compare behavior
+		apply_transformer <- function(transformer) {
+			transformer("'word'", rlang::new_environment())
+		}
+
 		expect_equal(
-			picked_md,
-			epoxy_transform_bold()
+			apply_transformer(picked_md),
+			apply_transformer(epoxy_transform_bold())
 		)
 		expect_equal(
-			picked_html,
-			with_epoxy_engine("html", epoxy_transform_italic())
+			apply_transformer(picked_html),
+			apply_transformer(with_epoxy_engine("html", epoxy_transform_italic()))
 		)
 		expect_equal(
-			picked_latex,
-			with_epoxy_engine("latex", epoxy_transform_code())
+			apply_transformer(picked_latex),
+			apply_transformer(with_epoxy_engine("latex", epoxy_transform_code()))
 		)
 	})
 
