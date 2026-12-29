@@ -351,6 +351,143 @@ describe("parse_html_markup()", {
 		expect_error(parse_html_markup("buton#id.class !!item"), "Unknown tag")
 	})
 
+	it("reads an element name followed by an operator as an expression", {
+		expect_equal(
+			parse_html_markup("data * 2"),
+			list(item = "data * 2", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup("a + b"),
+			list(item = "a + b", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup("a != b"),
+			list(item = "a != b", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup("a %in% b"),
+			list(item = "a %in% b", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup("a : b"),
+			list(item = "a : b", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup("a - b"),
+			list(item = "a - b", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup("a / b"),
+			list(item = "a / b", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup("a == b"),
+			list(item = "a == b", as_html = FALSE)
+		)
+
+		# dotted names are valid R names, so they also trigger
+		expect_equal(
+			parse_html_markup("p.value < 0.05"),
+			list(item = "p.value < 0.05", as_html = FALSE)
+		)
+		expect_equal(
+			parse_html_markup("span.foo * 2"),
+			list(item = "span.foo * 2", as_html = FALSE)
+		)
+
+		expect_equal(
+			as.character(epoxy_html("{{ data * 2 }}", data = 7)),
+			"14"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a + b }}", a = 1, b = 2)),
+			"3"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a != b }}", a = 1, b = 2)),
+			"TRUE"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a %in% b }}", a = 1, b = 2)),
+			"FALSE"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a : b }}", a = 1, b = 5)),
+			c("1", "2", "3", "4", "5")
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a - b }}", a = 1, b = 2)),
+			"-1"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a / b }}", a = 1, b = 2)),
+			"0.5"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a == b }}", a = 1, b = 1)),
+			"TRUE"
+		)
+	})
+
+	it("keeps markup when the item starts with an operator", {
+		# `!` alone and `!!` (the safe HTML sigil) do not trigger the rule
+		expect_equal(
+			parse_html_markup("a !x"),
+			list(item = "!x", element = "a", as_html = FALSE)
+		)
+		expect_equal(
+			parse_html_markup("a !!x"),
+			list(item = "x", element = "a", as_html = TRUE)
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a !x }}", a = 1, x = TRUE)),
+			"<a>FALSE</a>"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a !!x }}", a = 1, x = "<b>x</b>")),
+			"<a><b>x</b></a>"
+		)
+
+		# markup led by an id or class can't be an R name
+		expect_equal(
+			parse_html_markup("#id + x"),
+			list(item = "+ x", id = "id", as_html = FALSE)
+		)
+		expect_equal(
+			parse_html_markup(".name-letter letters[7]"),
+			list(
+				item = "letters[7]",
+				class = "name-letter",
+				as_html = FALSE
+			)
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ .name-letter letters[7] }}")),
+			"<span class=\"name-letter\">g</span>"
+		)
+
+		# parenthesize the item to force markup starting with an operator
+		expect_equal(
+			parse_html_markup("a (+ b)"),
+			list(item = "(+ b)", element = "a", as_html = FALSE)
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a (+ b) }}", a = 1, b = 2)),
+			"<a>2</a>"
+		)
+		expect_equal(
+			as.character(epoxy_html("{{ a (- b) }}", a = 1, b = 2)),
+			"<a>-2</a>"
+		)
+	})
+
 	it("identifies allowed html in as_html", {
 		expect_equal(
 			parse_html_markup("!!x"),

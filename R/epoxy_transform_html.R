@@ -34,17 +34,25 @@
 #'    allowed.
 #'
 #' The element name is matched at the very start of the expression, so an
-#' expression that starts with a variable named after an HTML element, such as
-#' `a`, `p`, `i`, `data`, `time` or `var`, will be read as markup. Wrap those
-#' expressions in parentheses or braces to render them as values:
+#' expression that starts with an HTML element name, such as `a`, `p`, `i`,
+#' `data`, `time` or `var`, is read as markup. However, an element name
+#' followed by an R operator is read as code instead, so expressions like
+#' `{{ data * 2 }}` and `{{ a + b }}` work as expected.
+#'
+#' To render an expression that starts with an element name as a value rather
+#' than markup, wrap the expression in parentheses or braces:
 #'
 #' ```
 #' {{ (data * 2) }}
 #' {{ {data * 2} }}
 #' ```
 #'
-#' Without the parentheses, `{{ data * 2 }}` fails with a parse error and
-#' `{{ a + b }}` quietly renders `<a>2</a>`.
+#' Conversely, if you want markup whose item starts with an operator, wrap the
+#' item in parentheses:
+#'
+#' ```
+#' {{ a (+ b) }}
+#' ```
 #'
 #' If the expression is a vector, the same element container will be used for
 #' each item in the vector.
@@ -182,6 +190,10 @@ parse_html_markup <- function(x) {
 		return(parse_placeholder(x))
 	}
 
+	if (starts_with_operator(x)) {
+		return(parse_placeholder(x))
+	}
+
 	x <- strsplit(x, " ")[[1]]
 	item_id <- paste(x[-1], collapse = " ")
 
@@ -237,6 +249,32 @@ parse_placeholder <- function(x) {
 		item = sub("^!!", "", x),
 		as_html = as_html
 	)
+}
+
+# Markup syntax whose first token is a valid R name followed by an R operator is
+# read as an R expression instead, e.g. `data * 2` or `a + b`. Markup led by an
+# id or class (`#id`, `%id`) or by a hyphenated class name (`.name-letter`) never
+# passes the name test, so it stays markup.
+starts_with_operator <- function(x) {
+	parts <- regmatches(x, regexec("^([^ ]+) +(.+)$", trimws(x), perl = TRUE))[[1]]
+	if (length(parts) < 3) {
+		return(FALSE)
+	}
+
+	first <- parts[2]
+	rest <- parts[3]
+	is_r_name <- nzchar(first) &&
+		grepl("^([[:alpha:]]|[.][[:alpha:]_])", first, perl = TRUE) &&
+		identical(make.names(first), first)
+	if (!is_r_name) {
+		return(FALSE)
+	}
+
+	# `!` alone isn't an operator here: `!!` marks safe HTML in markup
+	# (`a !!x`) and `!x` can be the item itself. `(` and `{` are excluded because
+	# they can start a valid item and are the escape hatch for markup items that
+	# start with an operator (`a (+ b)`).
+	grepl("^(!=|[+*/^<>=&|%:~?$@\\[-])", rest, perl = TRUE)
 }
 
 html_element_rgx <- function() {
