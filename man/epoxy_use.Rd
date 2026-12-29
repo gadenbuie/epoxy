@@ -126,7 +126,13 @@ engine: epoxy
 The YAML front matter is used in template files to set options for the
 template. You can use the \code{engine} option to choose the epoxy function to be
 applied to the template, e.g. \code{engine: epoxy_html} or \code{engine: epoxy_latex}.
-By default, \code{engine: epoxy} is assumed unless otherwise specified.
+Use \code{engine: mustache} or \code{engine: whisker} for a
+\href{https://mustache.github.io/}{mustache} template, which is rendered by
+\code{\link[=epoxy_mustache]{epoxy_mustache()}}. By default, \code{engine: epoxy} is assumed unless otherwise
+specified.
+
+For the \code{mustache} and \code{whisker} engines, the arguments in \code{...} are those of
+\code{\link[=epoxy_mustache]{epoxy_mustache()}}, such as \code{.partials} or \code{.vectorized}.
 }
 
 \section{Template Options}{
