@@ -24,14 +24,19 @@ allowed.
 
 
 The element name is matched at the very start of the expression, so an
-expression that starts with a variable named after an HTML element, such as
-a, p, i, data, time or var, will be read as markup. Wrap those
-expressions in parentheses or braces to render them as values:
+expression that starts with an HTML element name, such as a, p, i,
+data, time or var, is read as markup. However, an element name
+followed by an R operator is read as code instead, so expressions like
+{{ data * 2 }} and {{ a + b }} work as expected.
+To render an expression that starts with an element name as a value rather
+than markup, wrap the expression in parentheses or braces:
 {{ (data * 2) }}
 {{ {data * 2} }}
 
-Without the parentheses, {{ data * 2 }} fails with a parse error and
-{{ a + b }} quietly renders &amp;lt;a&amp;gt;2&amp;lt;/a&amp;gt;.
+Conversely, if you want markup whose item starts with an operator, wrap the
+item in parentheses:
+{{ a (+ b) }}
+
 If the expression is a vector, the same element container will be used for
 each item in the vector.
 Finally, if the expression returns HTML, it will be escaped by default. You
@@ -63,14 +68,19 @@ allowed.
 
 
 The element name is matched at the very start of the expression, so an
-expression that starts with a variable named after an HTML element, such as
-a, p, i, data, time or var, will be read as markup. Wrap those
-expressions in parentheses or braces to render them as values:
+expression that starts with an HTML element name, such as a, p, i,
+data, time or var, is read as markup. However, an element name
+followed by an R operator is read as code instead, so expressions like
+{{ data * 2 }} and {{ a + b }} work as expected.
+To render an expression that starts with an element name as a value rather
+than markup, wrap the expression in parentheses or braces:
 {{ (data * 2) }}
 {{ {data * 2} }}
 
-Without the parentheses, {{ data * 2 }} fails with a parse error and
-{{ a + b }} quietly renders &amp;lt;a&amp;gt;2&amp;lt;/a&amp;gt;.
+Conversely, if you want markup whose item starts with an operator, wrap the
+item in parentheses:
+{{ a (+ b) }}
+
 If the expression is a vector, the same element container will be used for
 each item in the vector.
 Finally, if the expression returns HTML, it will be escaped by default. You
@@ -138,13 +148,17 @@ no element is specified, the default as set by the <code>element</code> argument
 <li><p>Classes are written using <code>.&lt;class&gt;</code> and as many classes as desired are
 allowed.</p></li>
 </ol><p>The element name is matched at the very start of the expression, so an
-expression that starts with a variable named after an HTML element, such as
-<code>a</code>, <code>p</code>, <code>i</code>, <code>data</code>, <code>time</code> or <code>var</code>, will be read as markup. Wrap those
-expressions in parentheses or braces to render them as values:</p>
+expression that starts with an HTML element name, such as <code>a</code>, <code>p</code>, <code>i</code>,
+<code>data</code>, <code>time</code> or <code>var</code>, is read as markup. However, an element name
+followed by an R operator is read as code instead, so expressions like
+<code>{{ data * 2 }}</code> and <code>{{ a + b }}</code> work as expected.</p>
+<p>To render an expression that starts with an element name as a value rather
+than markup, wrap the expression in parentheses or braces:</p>
 <p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>{{ (data <span class="sc">*</span> <span class="dv">2</span>) }}</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>{{ {data <span class="sc">*</span> <span class="dv">2</span>} }}</span></code></pre><p></p></div>
-<p>Without the parentheses, <code>{{ data * 2 }}</code> fails with a parse error and
-<code>{{ a + b }}</code> quietly renders <code>&lt;a&gt;2&lt;/a&gt;</code>.</p>
+<p>Conversely, if you want markup whose item starts with an operator, wrap the
+item in parentheses:</p>
+<p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>{{ <span class="fu">a</span> (<span class="sc">+</span> b) }}</span></code></pre><p></p></div>
 <p>If the expression is a vector, the same element container will be used for
 each item in the vector.</p>
 <p>Finally, if the expression returns HTML, it will be escaped by default. You

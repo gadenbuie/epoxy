@@ -230,7 +230,11 @@ are relevant to the template itself, such as the engine used or the
 opening and closing delimiters.</p></li>
 <li><p>Global knitr chunk options for the document. You can set these with
 <code>knitr::opts_chunk$set()</code>, see <code><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html" class="external-link">?knitr::opts_chunk</a></code> for more information.</p></li>
-</ol></div>
+</ol><p>The <code>eval</code> option is handled specially: a template chunk or file with
+<code>eval = FALSE</code> is still rendered when reused, while <code>eval = FALSE</code> passed to
+<code>epoxy_use_chunk()</code> or <code>epoxy_use_file()</code> returns the template text
+unrendered.</p>
+    </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

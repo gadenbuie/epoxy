@@ -48,7 +48,8 @@ epoxy_transform_collapse(
   is chosen based on the engine of the chunk where the transform
   function is called, or according to the option `epoxy.engine`.
   Caution: invalid options are silently ignored, falling back to
-  `"markdown"`.
+  `"markdown"`. The chosen engine is kept by the transformer for its
+  lifetime.
 
 - transformer:
 

@@ -215,3 +215,8 @@ options set in a lower-ranked location.
     `knitr::opts_chunk$set()`, see
     [`?knitr::opts_chunk`](https://rdrr.io/pkg/knitr/man/opts_chunk.html)
     for more information.
+
+The `eval` option is handled specially: a template chunk or file with
+`eval = FALSE` is still rendered when reused, while `eval = FALSE`
+passed to `epoxy_use_chunk()` or `epoxy_use_file()` returns the template
+text unrendered.

@@ -10,7 +10,8 @@
   [`epoxy_transform()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_transform.md)
   now keeps the current epoxy engine when `engine` is not given, rather
   than resetting it to markdown.
-  ([\#136](https://github.com/gadenbuie/epoxy/issues/136))
+  ([\#136](https://github.com/gadenbuie/epoxy/issues/136),
+  [@M-Colley](https://github.com/M-Colley))
 
 - [`epoxy_use_chunk()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_use.md)
   and
@@ -19,27 +20,57 @@
   also fall back to
   [`epoxy()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy.md)
   for an unknown engine, as their warning says, instead of erroring.
-  ([\#137](https://github.com/gadenbuie/epoxy/issues/137))
+  ([\#137](https://github.com/gadenbuie/epoxy/issues/137),
+  [@M-Colley](https://github.com/M-Colley))
 
 - [`epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy.md)
   and
   [`ui_epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/ui_epoxy_html.md)
   no longer read an expression that starts with the letters of an HTML
-  element as markup, so `{{ price * 2 }}` is R code. Expressions that
-  start with a complete element name still need parentheses:
-  `{{ (data * 2) }}`.
-  ([\#138](https://github.com/gadenbuie/epoxy/issues/138))
+  element as markup, so `{{ price * 2 }}` is R code.
+  ([\#138](https://github.com/gadenbuie/epoxy/issues/138),
+  [@M-Colley](https://github.com/M-Colley))
+
+- [`epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy.md)
+  and
+  [`ui_epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/ui_epoxy_html.md)
+  now read an element name followed by an R operator as an expression,
+  so `{{ data * 2 }}` and `{{ a + b }}` are R code instead of markup.
+  Markup whose item starts with an operator can wrap the item in
+  parentheses, e.g. `{{ a (+ b) }}`, and markup with a negative number
+  item needs the same: `{{ li (-1) }}`.
+  ([\#143](https://github.com/gadenbuie/epoxy/issues/143))
+
+- [`epoxy_use_chunk()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_use.md)
+  and
+  [`epoxy_use_file()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_use.md)
+  no longer error when `eval` is passed in `...`, and a user-supplied
+  `eval` overrides the default. `eval = FALSE` returns the template text
+  without rendering it, while a template chunk or file marked
+  `eval = FALSE` is still rendered when reused.
+  ([\#141](https://github.com/gadenbuie/epoxy/issues/141))
+
+- [`epoxy_transform()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy_transform.md)
+  now keeps the engine a transformer was built with for the life of the
+  transformer, so `epoxy_transform("inline", engine = "latex")` formats
+  `.strong`, `.emph` and `.code` as LaTeX even when applied outside a
+  LaTeX context, and the HTML `@` inline prefix works the same way. As
+  part of this, `epoxy_default_transformer()` has an explicit `latex`
+  arm instead of falling back to the markdown arm.
+  ([\#142](https://github.com/gadenbuie/epoxy/issues/142))
 
 - [`ui_epoxy_html()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/ui_epoxy_html.md)
   now renders
   [`htmltools::tagList()`](https://rstudio.github.io/htmltools/reference/tagList.html)
   objects in `...` instead of erroring or inserting deparsed R code.
-  ([\#139](https://github.com/gadenbuie/epoxy/issues/139))
+  ([\#139](https://github.com/gadenbuie/epoxy/issues/139),
+  [@M-Colley](https://github.com/M-Colley))
 
 - `ui_epoxy_mustache(.file =)` now uses the contents of the template
   file as-is instead of joining its lines with `""`, keeping the file’s
   line breaks and line endings. `.sep` continues to apply to `...` only.
-  ([\#140](https://github.com/gadenbuie/epoxy/issues/140))
+  ([\#140](https://github.com/gadenbuie/epoxy/issues/140),
+  [@M-Colley](https://github.com/M-Colley))
 
 ## epoxy 1.0.1
 

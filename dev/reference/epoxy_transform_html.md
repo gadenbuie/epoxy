@@ -29,15 +29,21 @@ Each item in the HTML template is optional:
     are allowed.
 
 The element name is matched at the very start of the expression, so an
-expression that starts with a variable named after an HTML element, such
-as `a`, `p`, `i`, `data`, `time` or `var`, will be read as markup. Wrap
-those expressions in parentheses or braces to render them as values:
+expression that starts with an HTML element name, such as `a`, `p`, `i`,
+`data`, `time` or `var`, is read as markup. However, an element name
+followed by an R operator is read as code instead, so expressions like
+`{{ data * 2 }}` and `{{ a + b }}` work as expected.
+
+To render an expression that starts with an element name as a value
+rather than markup, wrap the expression in parentheses or braces:
 
     {{ (data * 2) }}
     {{ {data * 2} }}
 
-Without the parentheses, `{{ data * 2 }}` fails with a parse error and
-`{{ a + b }}` quietly renders `<a>2</a>`.
+Conversely, if you want markup whose item starts with an operator, wrap
+the item in parentheses:
+
+    {{ a (+ b) }}
 
 If the expression is a vector, the same element container will be used
 for each item in the vector.

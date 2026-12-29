@@ -50,7 +50,8 @@ epoxy_transform_set(..., engine = NULL, syntax = lifecycle::deprecated())
   is chosen based on the engine of the chunk where the transform
   function is called, or according to the option `epoxy.engine`.
   Caution: invalid options are silently ignored, falling back to
-  `"markdown"`.
+  `"markdown"`. The chosen engine is kept by the transformer for its
+  lifetime.
 
 - syntax:
 
@@ -95,6 +96,12 @@ are used with epoxy knitr engines and during the knitr rendering
 process. When used outside of this context, you can choose the desired
 engine by setting the `engine` to one of `"markdown"`, `"html"` or
 `"latex"`.
+
+The engine chosen when a transformer is built with `epoxy_transform()`
+is kept by that transformer for its lifetime. Formatters that pick their
+engine when they are applied, such as `.strong`, `.emph` and `.code`, or
+the HTML `@` inline prefix, use the engine the transformer was built
+with too.
 
 ## Session-wide settings
 
