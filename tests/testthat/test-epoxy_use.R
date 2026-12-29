@@ -74,6 +74,22 @@ describe("epoxy_use_chunk()", {
 		)
 	})
 
+	it("still renders a template chunk with eval = FALSE", {
+		res <- render_basic_rmd(
+			"```{r setup, include=FALSE}",
+			"library(epoxy)",
+			"```",
+			"```{epoxy chunk-template, eval = FALSE}",
+			"Hello {name}!",
+			"```",
+			"```{r echo=FALSE}",
+			"epoxy_use_chunk(label = 'chunk-template', .data = list(name = 'Ann'))",
+			"```"
+		)
+
+		expect_equal(res, "Hello Ann!")
+	})
+
 	it("throws for bad labels", {
 		expect_error(epoxy_use_chunk(label = 27))
 		expect_error(epoxy_use_chunk(label = c("bad", "label")))
@@ -208,6 +224,61 @@ describe("epoxy_use_file()", {
 				file = template_mustache
 			),
 			knitr::asis_output("- Ann\n- Bob")
+		)
+	})
+
+	it("returns the template unrendered when eval = FALSE", {
+		f <- tempfile(fileext = ".md")
+		on.exit(unlink(f))
+		writeLines("Hello {name}!", f)
+
+		expect_equal(
+			epoxy_use_file(file = f, .data = list(name = "Ann"), eval = FALSE),
+			knitr::asis_output("Hello {name}!")
+		)
+
+		# `eval = FALSE` is applied before the engine is chosen, so it also
+		# applies to the mustache engine
+		f_mustache <- tempfile(fileext = ".mustache")
+		on.exit(unlink(f_mustache))
+		writeLines(
+			c("---", "engine: mustache", "---", "", "Hello {{name}}!"),
+			f_mustache
+		)
+
+		expect_equal(
+			epoxy_use_file(
+				file = f_mustache,
+				.data = list(name = "Ann"),
+				eval = FALSE
+			),
+			knitr::asis_output("Hello {{name}}!")
+		)
+	})
+
+	it("renders the template when eval = TRUE", {
+		f <- tempfile(fileext = ".md")
+		on.exit(unlink(f))
+		writeLines("Hello {name}!", f)
+
+		expect_equal(
+			epoxy_use_file(file = f, .data = list(name = "Ann"), eval = TRUE),
+			knitr::asis_output("Hello Ann!")
+		)
+	})
+
+	it("still renders a template file with eval: false in the yaml header", {
+		template <- tempfile(fileext = ".md")
+		on.exit(unlink(template))
+
+		writeLines(
+			c("---", "eval: false", "---", "", "Hello {name}!"),
+			template
+		)
+
+		expect_equal(
+			epoxy_use_file(file = template, .data = list(name = "Ann")),
+			knitr::asis_output("Hello Ann!")
 		)
 	})
 

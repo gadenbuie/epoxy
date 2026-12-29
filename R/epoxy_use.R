@@ -86,6 +86,11 @@
 #' 1. Global knitr chunk options for the document. You can set these with
 #'    `knitr::opts_chunk$set()`, see `?knitr::opts_chunk` for more information.
 #'
+#' The `eval` option is handled specially: a template chunk or file with
+#' `eval = FALSE` is still rendered when reused, while `eval = FALSE` passed to
+#' `epoxy_use_chunk()` or `epoxy_use_file()` returns the template text
+#' unrendered.
+#'
 #' @param label The chunk label, i.e. the human-readable name, of the chunk
 #'   containing the template string. This chunk should be an `epoxy`,
 #'   `epoxy_html` or other epoxy-provided chunk type and it must have a label.
@@ -185,12 +190,17 @@ epoxy_use_template <- function(
 	engine = NULL
 ) {
 	# For options, we want to apply options in this order:
-	# 0. `.data` from this fn and `eval` from this chunk
+	# 0. `.data` from this fn and `eval = TRUE` unless `eval` is in `...`
 	# 1. Options from this function call in the ...
 	# 2. Options specifically on the calling chunk
 	# 2. Options from the chunk in the template
 	# 3. Global knitr options in the current environment
-	opts_fn <- rlang::list2(eval = TRUE, ...)
+	opts_fn <- rlang::list2(...)
+	if (!"eval" %in% names(opts_fn)) {
+		# a template marked `eval = FALSE` still renders when reused, while a
+		# user-supplied `eval` option in `...` takes precedence
+		opts_fn$eval <- TRUE
+	}
 	if (!is.null(.data)) {
 		opts_fn[[".data"]] <- .data
 	}
@@ -203,6 +213,12 @@ epoxy_use_template <- function(
 	opts <- purrr::list_assign(opts, !!!options)
 	opts <- purrr::list_assign(opts, !!!opts_current)
 	opts <- purrr::list_assign(opts, !!!purrr::compact(opts_fn))
+
+	# `eval = FALSE` returns the template unrendered, like a knitr chunk with
+	# `eval = FALSE` would show its code instead of evaluating it
+	if (!isTRUE(opts$eval)) {
+		return(knitr::asis_output(template))
+	}
 
 	engine <- engine %||% options$engine %||% "epoxy"
 

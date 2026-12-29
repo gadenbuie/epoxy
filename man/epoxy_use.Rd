@@ -155,6 +155,11 @@ opening and closing delimiters.
 \item Global knitr chunk options for the document. You can set these with
 \code{knitr::opts_chunk$set()}, see \code{?knitr::opts_chunk} for more information.
 }
+
+The \code{eval} option is handled specially: a template chunk or file with
+\code{eval = FALSE} is still rendered when reused, while \code{eval = FALSE} passed to
+\code{epoxy_use_chunk()} or \code{epoxy_use_file()} returns the template text
+unrendered.
 }
 
 \concept{Templating functions}
