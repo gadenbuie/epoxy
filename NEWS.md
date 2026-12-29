@@ -12,8 +12,23 @@
 
 * `epoxy_html()` and `ui_epoxy_html()` no longer read an expression that starts
   with the letters of an HTML element as markup, so `{{ price * 2 }}` is R code.
-  Expressions that start with a complete element name still need parentheses:
-  `{{ (data * 2) }}`. (#138)
+  (#138)
+
+* `epoxy_html()` and `ui_epoxy_html()` now read an element name followed by an
+  R operator as an expression, so `{{ data * 2 }}` and `{{ a + b }}` are R code
+  instead of markup. Markup whose item starts with an operator can wrap the item
+  in parentheses, e.g. `{{ a (+ b) }}`, and markup with a negative number item
+  needs the same: `{{ li (-1) }}`. (#143)
+
+* `epoxy_use_chunk()` and `epoxy_use_file()` no longer error when `eval` is
+  passed in `...`, and a user-supplied `eval` overrides the default.
+  `eval = FALSE` returns the template text without rendering it, while a
+  template chunk or file marked `eval = FALSE` is still rendered when reused.
+  (#141)
+
+* `epoxy_default_transformer()` now has an explicit `latex` arm, so the LaTeX
+  default transformer pins the LaTeX engine instead of falling back to the
+  markdown arm. (#142)
 
 * `ui_epoxy_html()` now renders `htmltools::tagList()` objects in `...` instead
   of erroring or inserting deparsed R code. (#139)
