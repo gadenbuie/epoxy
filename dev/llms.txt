@@ -17,7 +17,7 @@ syntax described in
 
 ### [In R scripts](http://pkg.garrickadenbuie.com/epoxy/dev/articles/epoxy-script.md)
 
-The same functions that power epoxy chunks are availble in three
+The same functions that power epoxy chunks are available in three
 flavors:
 
 - [`epoxy()`](http://pkg.garrickadenbuie.com/epoxy/dev/reference/epoxy.md)
