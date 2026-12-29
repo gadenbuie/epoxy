@@ -212,6 +212,8 @@ The markup syntax comes first, separated from the placeholder name by a
 space. The HTML element is first, followed by classes prefixed with <code>.</code> or
 and ID prefixed with <code>#</code>. The template markup can contain only one element
 and one ID, but many classes can be specified.</p>
+<p>The full markup syntax, including how to write placeholder values whose names
+match an HTML element, is described in <code><a href="epoxy_transform_html.html">epoxy_transform_html()</a></code>.</p>
 <p>By default, the placeholder is assumed to be text content and any HTML
 in the sent to the placeholder will be escaped — in other words if you sent
 <code>"&lt;strong&gt;word&lt;/strong&gt;"</code>, you'd see that exact literal text in your app,

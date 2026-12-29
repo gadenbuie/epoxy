@@ -28,6 +28,17 @@ Each item in the HTML template is optional:
 3.  Classes are written using `.<class>` and as many classes as desired
     are allowed.
 
+The element name is matched at the very start of the expression, so an
+expression that starts with a variable named after an HTML element, such
+as `a`, `p`, `i`, `data`, `time` or `var`, will be read as markup. Wrap
+those expressions in parentheses or braces to render them as values:
+
+    {{ (data * 2) }}
+    {{ {data * 2} }}
+
+Without the parentheses, `{{ data * 2 }}` fails with a parse error and
+`{{ a + b }}` quietly renders `<a>2</a>`.
+
 If the expression is a vector, the same element container will be used
 for each item in the vector.
 

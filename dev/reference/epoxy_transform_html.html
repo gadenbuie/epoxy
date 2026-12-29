@@ -23,6 +23,15 @@ Classes are written using .&amp;lt;class&amp;gt; and as many classes as desired 
 allowed.
 
 
+The element name is matched at the very start of the expression, so an
+expression that starts with a variable named after an HTML element, such as
+a, p, i, data, time or var, will be read as markup. Wrap those
+expressions in parentheses or braces to render them as values:
+{{ (data * 2) }}
+{{ {data * 2} }}
+
+Without the parentheses, {{ data * 2 }} fails with a parse error and
+{{ a + b }} quietly renders &amp;lt;a&amp;gt;2&amp;lt;/a&amp;gt;.
 If the expression is a vector, the same element container will be used for
 each item in the vector.
 Finally, if the expression returns HTML, it will be escaped by default. You
@@ -53,6 +62,15 @@ Classes are written using .&amp;lt;class&amp;gt; and as many classes as desired 
 allowed.
 
 
+The element name is matched at the very start of the expression, so an
+expression that starts with a variable named after an HTML element, such as
+a, p, i, data, time or var, will be read as markup. Wrap those
+expressions in parentheses or braces to render them as values:
+{{ (data * 2) }}
+{{ {data * 2} }}
+
+Without the parentheses, {{ data * 2 }} fails with a parse error and
+{{ a + b }} quietly renders &amp;lt;a&amp;gt;2&amp;lt;/a&amp;gt;.
 If the expression is a vector, the same element container will be used for
 each item in the vector.
 Finally, if the expression returns HTML, it will be escaped by default. You
@@ -119,7 +137,15 @@ no element is specified, the default as set by the <code>element</code> argument
 <li><p>IDs are specified using <code>#&lt;id&gt;</code> and only one ID may be present</p></li>
 <li><p>Classes are written using <code>.&lt;class&gt;</code> and as many classes as desired are
 allowed.</p></li>
-</ol><p>If the expression is a vector, the same element container will be used for
+</ol><p>The element name is matched at the very start of the expression, so an
+expression that starts with a variable named after an HTML element, such as
+<code>a</code>, <code>p</code>, <code>i</code>, <code>data</code>, <code>time</code> or <code>var</code>, will be read as markup. Wrap those
+expressions in parentheses or braces to render them as values:</p>
+<p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>{{ (data <span class="sc">*</span> <span class="dv">2</span>) }}</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>{{ {data <span class="sc">*</span> <span class="dv">2</span>} }}</span></code></pre><p></p></div>
+<p>Without the parentheses, <code>{{ data * 2 }}</code> fails with a parse error and
+<code>{{ a + b }}</code> quietly renders <code>&lt;a&gt;2&lt;/a&gt;</code>.</p>
+<p>If the expression is a vector, the same element container will be used for
 each item in the vector.</p>
 <p>Finally, if the expression returns HTML, it will be escaped by default. You
 can either use <code><a href="https://rstudio.github.io/htmltools/reference/HTML.html" class="external-link">htmltools::HTML()</a></code> to mark it as safe HTML in R, or you can
