@@ -4,15 +4,16 @@
   `.dollar` inline formatters, e.g. `{.pct}` and `{.dollar}`, for every
   transformer form, including `.transformer = epoxy_transform("inline")`.
   `epoxy_transform()` now keeps the current epoxy engine when `engine` is not
-  given, rather than resetting it to markdown. (#136)
+  given, rather than resetting it to markdown. (#136, @M-Colley)
 
 * `epoxy_use_chunk()` and `epoxy_use_file()` now render templates with
   `mustache` or `whisker` as the engine. They also fall back to `epoxy()` for an
-  unknown engine, as their warning says, instead of erroring. (#137)
+  unknown engine, as their warning says, instead of erroring.
+  (#137, @M-Colley)
 
 * `epoxy_html()` and `ui_epoxy_html()` no longer read an expression that starts
   with the letters of an HTML element as markup, so `{{ price * 2 }}` is R code.
-  (#138)
+  (#138, @M-Colley)
 
 * `epoxy_html()` and `ui_epoxy_html()` now read an element name followed by an
   R operator as an expression, so `{{ data * 2 }}` and `{{ a + b }}` are R code
@@ -34,11 +35,11 @@
   falling back to the markdown arm. (#142)
 
 * `ui_epoxy_html()` now renders `htmltools::tagList()` objects in `...` instead
-  of erroring or inserting deparsed R code. (#139)
+  of erroring or inserting deparsed R code. (#139, @M-Colley)
 
 * `ui_epoxy_mustache(.file =)` now uses the contents of the template file as-is
   instead of joining its lines with `""`, keeping the file's line breaks and
-  line endings. `.sep` continues to apply to `...` only. (#140)
+  line endings. `.sep` continues to apply to `...` only. (#140, @M-Colley)
 
 # epoxy 1.0.1
 
