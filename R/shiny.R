@@ -26,6 +26,9 @@
 #' and ID prefixed with `#`. The template markup can contain only one element
 #' and one ID, but many classes can be specified.
 #'
+#' The full markup syntax, including how to write placeholder values whose names
+#' match an HTML element, is described in [epoxy_transform_html()].
+#'
 #' By default, the placeholder is assumed to be text content and any HTML
 #' in the sent to the placeholder will be escaped --- in other words if you sent
 #' `"<strong>word</strong>"`, you'd see that exact literal text in your app,

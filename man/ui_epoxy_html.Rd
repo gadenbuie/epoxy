@@ -138,6 +138,9 @@ space. The HTML element is first, followed by classes prefixed with \code{.} or
 and ID prefixed with \verb{#}. The template markup can contain only one element
 and one ID, but many classes can be specified.
 
+The full markup syntax, including how to write placeholder values whose names
+match an HTML element, is described in \code{\link[=epoxy_transform_html]{epoxy_transform_html()}}.
+
 By default, the placeholder is assumed to be text content and any HTML
 in the sent to the placeholder will be escaped --- in other words if you sent
 \code{"<strong>word</strong>"}, you'd see that exact literal text in your app,

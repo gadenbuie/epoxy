@@ -316,6 +316,41 @@ describe("parse_html_markup()", {
 		)
 	})
 
+	it("doesn't read the start of a variable name as an element", {
+		# `p` and `i` are HTML elements, `price` and `if` are not
+		expect_equal(
+			parse_html_markup("price * 2"),
+			list(item = "price * 2", as_html = FALSE)
+		)
+
+		expect_equal(
+			parse_html_markup('if (TRUE) "s"'),
+			list(item = 'if (TRUE) "s"', as_html = FALSE)
+		)
+
+		expect_equal(
+			as.character(epoxy_html("{{ price * 2 }}", price = 10)),
+			"20"
+		)
+	})
+
+	it("still reads a complete element name as markup", {
+		expect_equal(
+			parse_html_markup("p x"),
+			list(item = "x", element = "p", as_html = FALSE)
+		)
+
+		expect_equal(
+			as.character(epoxy_html("{{ p hello }}", hello = "hi")),
+			"<p>hi</p>"
+		)
+	})
+
+	it("errors if an element is misspelled", {
+		expect_error(parse_html_markup("spn item"), "Unknown tag")
+		expect_error(parse_html_markup("buton#id.class !!item"), "Unknown tag")
+	})
+
 	it("identifies allowed html in as_html", {
 		expect_equal(
 			parse_html_markup("!!x"),
